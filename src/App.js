@@ -1,25 +1,37 @@
 import logo from './logo.svg';
 import './App.css';
+import Header from './components/Header/Header';
+import Nav from './components/Nav/Nav';
+import Card from './components/Card/Card';
+import Main from './components/Main/Main';
+import Sidebar from './components/Sidebar/Sidebar';
+import Footer from './components/Footer/Footer';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+
+  const navItems = [
+     { label: "Домой", href: "#" },
+     { label: "Компоненты", href: "#components" },
+     { label: "Контакты", href: "#contacts" }
+   ];
+
+   const sidebarLinks = [
+     { label: "Документация", href: "#docs" },
+     { label: "Быстрый старт", href: "#start" },
+     { label: "О проекте", href: "#about" }
+   ];
+
+   return (
+     <>
+       <Header version="v1.0" subtitle="Макет страницы на React (JSX)" />
+       <Nav items={navItems} />
+       <div className="layout">
+         <Main />
+         <Sidebar sections={sidebarLinks} />
+       </div>
+       <Footer />
+     </>
+   );
 }
 
 export default App;
